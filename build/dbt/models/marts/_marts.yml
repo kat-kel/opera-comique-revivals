@@ -1,0 +1,70 @@
+version: 2
+
+# The marts are the tables the API reads, so each has an enforced contract: every column
+# is declared with its type, and the keys are real database constraints, not only tests.
+
+models:
+  - name: mart_work
+    description: An opera as an abstract creation, identified by its Charlton catalogue number.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: charlton_id
+        data_type: varchar
+        constraints: [{type: primary_key}]
+      - name: title
+        data_type: varchar
+        constraints: [{type: not_null}]
+
+  - name: mart_expression
+    description: A realization (version) of a work.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: version_id
+        description: >
+          Title plus a sequence number within that title, in order of creation date.
+          It is 1 unless several works share the title.
+        data_type: varchar
+        constraints: [{type: primary_key}]
+      - name: charlton_id
+        data_type: varchar
+        constraints:
+          - type: not_null
+          - type: foreign_key
+            to: ref('mart_work')
+            to_columns: [charlton_id]
+      - name: title
+        data_type: varchar
+        constraints: [{type: not_null}]
+      - name: creation_date
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: n_acts
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: has_ballet
+        data_type: boolean
+        constraints: [{type: not_null}]
+      - name: has_borrowed_music
+        data_type: boolean
+        constraints: [{type: not_null}]
+
+  - name: mart_manifestation
+    description: A performance of an expression on a given day.
+    config:
+      contract: {enforced: true}
+    constraints:
+      - type: primary_key
+        columns: [version_id, performance_date]
+    columns:
+      - name: version_id
+        data_type: varchar
+        constraints:
+          - type: not_null
+          - type: foreign_key
+            to: ref('mart_expression')
+            to_columns: [version_id]
+      - name: performance_date
+        data_type: date
+        constraints: [{type: not_null}]

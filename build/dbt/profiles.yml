@@ -1,0 +1,8 @@
+# Paths are relative to build/dbt/, where dbt is run from.
+opera_comique:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../opera_comique.duckdb
+      threads: 4

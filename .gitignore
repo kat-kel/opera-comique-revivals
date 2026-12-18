@@ -1,4 +1,5 @@
 *.DS_Store
+.ruff_cache
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -13,7 +14,6 @@ __pycache__/
 
 # Distribution / packaging
 .Python
-build/
 develop-eggs/
 dist/
 downloads/
@@ -142,9 +142,6 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
-# mkdocs documentation
-/site
-
 # mypy
 .mypy_cache/
 .dmypy.json
@@ -165,3 +162,7 @@ cython_debug/
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
+
+# DuckDB database built by build/dbt
+*.duckdb
+*.duckdb.wal

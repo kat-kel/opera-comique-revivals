@@ -1,0 +1,14 @@
+[project]
+name = "build"
+version = "0.1.0"
+description = "Builds the Opéra-Comique revivals DuckDB database from the dissertation performance register, using dbt."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "dbt-duckdb>=1.11.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.3",
+]

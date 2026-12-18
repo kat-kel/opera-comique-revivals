@@ -1,0 +1,37 @@
+version: 2
+
+# Hand-curated tables. Everything else is derived from the dissertation register
+# (data/raw/dissertation-2022.csv, never edited) by the staging and intermediate models.
+# contributors is the only seed so far.
+
+seeds:
+  - name: contributors
+    description: >
+      Hand-curated. One row per name as written in the register, with the person it
+      belongs to and that person's details.
+      Not to be edited by hand: contributor_id (assigned once, never reused), label_fk
+      (the name exactly as in the register; it is the foreign key that ties the row to
+      the register, so a changed label breaks the build) and person_id (filled in by a
+      process). Edited by hand: last_name through notes. A person credited under several
+      names has one row per name, each repeating the person's details; those must agree.
+      Text throughout so partial dates (e.g. "1775") and IDs load as written.
+    config:
+      column_types:
+        contributor_id: integer
+        label_fk: varchar
+        person_id: integer
+        last_name: varchar
+        first_names: varchar
+        title: varchar
+        gender: varchar
+        date_of_birth: varchar
+        date_of_death: varchar
+        bnf_ark: varchar
+        viaf_id: varchar
+        wikidata_id: varchar
+        notes: varchar
+    columns:
+      - name: contributor_id
+        data_tests: [unique, not_null]
+      - name: label_fk
+        data_tests: [unique, not_null]

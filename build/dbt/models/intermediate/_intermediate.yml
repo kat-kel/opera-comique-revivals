@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_works
+    description: One row per work, with the attributes of its (currently single) expression.
+    columns:
+      - name: charlton_id
+        data_tests: [unique, not_null]
+
+  - name: int_performances
+    description: One row per work performed on a given day, from the dissertation register.
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "performance_date || '|' || charlton_id"
+    columns:
+      - name: performance_date
+        data_tests: [not_null]
+      - name: charlton_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_works')
+                field: charlton_id
