@@ -9,4 +9,4 @@ select distinct
     n_acts,
     has_ballet,
     has_borrowed_music
-from {{ ref('stg_register') }}
+from {{ ref('stg_dissertation') }}

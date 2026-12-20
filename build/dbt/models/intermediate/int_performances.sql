@@ -5,4 +5,4 @@ select distinct
     performance_date,
     charlton_id,
     source
-from {{ ref('stg_register') }}
+from {{ ref('stg_dissertation') }}

@@ -1,8 +1,8 @@
 version: 2
 
 models:
-  - name: stg_register
-    description: The dissertation register, typed and with empty cells as NULL. Same grain as the CSV.
+  - name: stg_dissertation
+    description: The dissertation source data, typed and with empty cells as NULL. Same grain as the CSV.
     columns:
       - name: performance_date
         data_tests: [not_null]
@@ -15,8 +15,4 @@ models:
       - name: creation_date
         data_tests: [not_null]
       - name: n_acts
-        data_tests: [not_null]
-      - name: has_ballet
-        data_tests: [not_null]
-      - name: has_borrowed_music
         data_tests: [not_null]

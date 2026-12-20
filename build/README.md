@@ -13,10 +13,10 @@ cd dbt
 | Layer | Schema | What it holds |
 | --- | --- | --- |
 | source | – | `data/raw/dissertation-2022.csv`, read in place by DuckDB. Never edited. |
-| `staging/` | `staging` | `stg_register`: the CSV typed and renamed, one row per CSV row. |
-| `intermediate/` | `intermediate` | `int_works`, `int_performances`: the register deduplicated, one grain each. |
+| `staging/` | `main` | `stg_dissertation`: the CSV typed and renamed, one row per CSV row. |
+| `intermediate/` | `main` | `int_works`, `int_performances`: the register deduplicated, one grain each. |
 | `marts/` | `public` | The tables in the README's ER diagram. This is what the site reads. |
-| `seeds/` | `seeds` | Hand-curated inputs only: `contributors` (names, with the people they belong to). |
+| `seeds/` | `main` | Hand-curated inputs only: `contributors` (names, with the people they belong to). |
 
 Everything about the data comes from the CSV, except what is hand-curated in a seed. If the
 register itself is wrong, fix it in a seed with a note saying why, never by editing the CSV.

@@ -4,5 +4,6 @@ opera_comique:
   outputs:
     dev:
       type: duckdb
+      schema: staging  # default schema for anything not a mart
       path: ../opera_comique.duckdb
       threads: 4
